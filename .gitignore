@@ -98,3 +98,6 @@ CTFd/themes/*
 !CTFd/themes/admin/
 !CTFd/themes/core/
 !CTFd/themes/core-deprecated/
+!CTFd/themes/retro-computer/
+
+dev-temp/

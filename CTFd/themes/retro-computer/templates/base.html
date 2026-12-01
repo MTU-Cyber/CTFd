@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ title or Configs.ctf_name }}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="{{ Configs.ctf_small_icon }}" type="image/x-icon">
+
+  {{ meta | safe }}
+
+  {% block stylesheets %}
+    {{ Assets.css("assets/scss/main.scss") }}
+  {% endblock %}
+
+  {{ Plugins.styles }}
+
+  {{ Assets.js("assets/js/color_mode_switcher.js", type=None) }}
+
+  <script type="text/javascript">
+      window.init = {
+          'urlRoot': "{{ request.script_root }}",
+          'csrfNonce': "{{ Session.nonce }}",
+          'userMode': "{{ Configs.user_mode }}",
+          'userId': {{ Session.id }},
+          'userName': {{ User.name | tojson }},
+          'userEmail': {{ User.email | tojson }},
+          'userVerified': {{ User.verified | tojson }},
+          'teamId': {{ Team.id | tojson }},
+          'teamName': {{ Team.name | tojson }},
+          'start': {{ Configs.start | tojson }},
+          'end': {{ Configs.end | tojson }},
+          'themeSettings': {{ Configs.theme_settings | tojson }},
+          'eventSounds': [
+            "{{ url_for('views.themes_beta', theme=get_ctf_theme(), path='sounds/notification.webm') }}",
+            "{{ url_for('views.themes_beta', theme=get_ctf_theme(), path='sounds/notification.mp3') }}",
+          ],
+      }
+  </script>
+
+  {{ Configs.theme_header }}
+  <link rel="stylesheet" href="{{ url_for('views.themes_beta', theme=get_ctf_theme(), path='css/retro-theme.css') }}">
+  <style>
+    .desktop-titlebar { justify-content: space-between; gap: .75rem; }
+    .desktop-titlebar-label {
+      overflow: hidden;
+      color: #fff;
+      font: 700 .8rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .04em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="retro-computer">
+{% include "components/navbar.html" %}
+
+<main role="main">
+  <div class="desktop-shell">
+    <div class="desktop-titlebar">
+      <span class="desktop-titlebar-label" id="desktop-page-title">{{ title }}</span>
+      <div class="desktop-titlebar-controls">
+        <button type="button" aria-label="Animate minimize control"><i class="fa-solid fa-window-minimize" aria-hidden="true"></i></button>
+        <button type="button" aria-label="Animate expand control"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+        <button type="button" aria-label="Animate close control"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="desktop-content">
+      {% block content %}
+      {% endblock %}
+    </div>
+  </div>
+</main>
+
+{% include "components/snackbar.html" %}
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>{{ Configs.ctf_name }}</span>
+    <a href="https://ctfd.io" class="footer-credit">{% trans %}Powered by CTFd{% endtrans %}</a>
+  </div>
+</footer>
+
+{% include "components/notifications.html" %}
+
+{% block scripts %}
+  {{ Assets.js("assets/js/page.js") }}
+{% endblock %}
+
+{{ Plugins.scripts }}
+
+{{ Configs.theme_footer }}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const heading = document.querySelector(".desktop-content h1");
+    const label = document.getElementById("desktop-page-title");
+    if (heading && label && heading.textContent.trim()) {
+      label.textContent = heading.textContent.trim().replace(/\s+/g, " ");
+    }
+  });
+</script>
+</body>
+</html>

@@ -64,6 +64,7 @@
 {% endblock %}
 
 {% block scripts %}
+  <script>window.scoreboardUpdateInterval = 10000;</script>
   {{ Assets.js("assets/js/scoreboard.js") }}
   <script>
     document.addEventListener("DOMContentLoaded", () => {

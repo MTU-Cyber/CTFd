@@ -57,6 +57,28 @@
 
 {% block scripts %}
 	<script>
+		setInterval(async () => {
+			try {
+				const response = await fetch(window.location.href, { cache: "no-store" });
+				if (!response.ok) return;
+				const updated = new DOMParser().parseFromString(await response.text(), "text/html");
+				for (const pane of ["standings", "user-standings"]) {
+					const selector = `#${pane} table#scoreboard tbody`;
+					const current = document.querySelector(selector);
+					const next = updated.querySelector(selector);
+					const scores = body => [...body.rows].map(row => {
+						const account = row.querySelector("input[data-account-id], input[data-user-id]");
+						return `${account?.value}:${row.cells[4]?.textContent.trim()}`;
+					}).sort().join("|");
+					if (current && next && scores(current) !== scores(next)) {
+						window.location.reload();
+						return;
+					}
+				}
+			} catch (error) {
+				// Keep the current standings until the next refresh.
+			}
+		}, 10000);
 		if (window.EventSource) {
 			const scoreboardEvents = new EventSource("{{ url_for('events.subscribe_scoreboard') }}");
 			scoreboardEvents.addEventListener("scoreboard", () => window.location.reload());
