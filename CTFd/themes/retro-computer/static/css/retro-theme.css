@@ -87,7 +87,7 @@ body.retro-computer .navbar-toggler { border: 2px outset #fff; border-radius: 0;
 
 body.retro-computer main { flex: 1 0 auto; width: 100%; padding: clamp(1rem, 3vw, 2rem); margin-bottom: 0; }
 .desktop-shell {
-  max-width: 90rem;
+  max-width: 90%;
   margin: 0 auto;
   background: var(--retro-paper);
   border: 2px solid #d9d9df;
