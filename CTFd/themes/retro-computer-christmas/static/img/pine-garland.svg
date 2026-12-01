@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="36" viewBox="0 0 1280 36" shape-rendering="crispEdges">
+  <defs>
+    <g id="bough">
+      <path fill="#163f34" d="M0 0h320v10h-10v5h-10v4h-12v-5h-10v4h-8v4h-10v-8h-12v4h-10v5h-8v-6h-12v4h-12v5h-10v-8h-10v5h-10v4h-10v-8h-10v4h-12v5h-10v-8h-10v5h-10v4h-10v-8h-10v4h-12v5h-10v-8h-10v5h-10v4H80v-8H68v5H58v4H48v-8H38v4H26v5H16v-8H8v4H0z"/>
+      <path fill="#287251" d="M0 2h320v5h-18v4h-16v-3h-18v5h-18v-3h-18v5h-14v-5h-18v4h-18v-4h-20v6h-16v-6h-18v4h-18v-4H92v5H74v-5H56v4H38v-4H20v5H0z"/>
+      <path fill="#51a36f" d="M4 3h26v2H4zm55 4h26v2H59zm83-2h26v2h-26zm72 3h24v2h-24zm67-4h28v2h-28z"/>
+      <rect x="37" y="16" width="6" height="6" fill="#c52543"/><rect x="44" y="13" width="6" height="6" fill="#e04458"/><rect x="48" y="20" width="6" height="6" fill="#b71d3b"/>
+      <rect x="241" y="15" width="6" height="6" fill="#c52543"/><rect x="248" y="18" width="6" height="6" fill="#e04458"/><rect x="254" y="13" width="6" height="6" fill="#b71d3b"/>
+      <path fill="#e2b859" d="M151 12h6v5h-6zm-5 5h16v10h-16zm4 10h8v3h-8z"/><path fill="#fff0ad" d="M149 19h4v5h-4z"/>
+      <path fill="#b92542" d="M104 10l-13 4v7l13-3 7 3v-6zm8 5l7-5 13 4v7l-13-3-7 3z"/><rect x="107" y="12" width="10" height="9" fill="#df4458"/><path fill="#a91f39" d="M109 20h5l-8 12-5-3zm5 0h5l8 9-5 3z"/>
+    </g>
+  </defs>
+  <use href="#bough" x="0"/><use href="#bough" x="320"/><use href="#bough" x="640"/><use href="#bough" x="960"/>
+</svg>

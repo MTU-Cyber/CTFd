@@ -1,0 +1,473 @@
+/* CyberCTFHub retro computer theme. Loaded after CTFd's base CSS and theme header. */
+:root,
+[data-bs-theme="light"] {
+  --retro-ink: #1c2440;
+  --retro-muted: #59627b;
+  --retro-paper: #f4f2eb;
+  --retro-panel: #e5e3dc;
+  --retro-line: #8c91a1;
+  --retro-blue: #0000e5;
+  --retro-red: #dd1932;
+  --retro-purple: #7a0e83;
+  --bs-body-color: #1c2440;
+  --bs-body-bg: #f4f2eb;
+  --bs-primary: #0000e5;
+  --bs-primary-rgb: 0, 0, 229;
+  --bs-secondary-color: #59627b;
+  --bs-border-color: #8c91a1;
+  --bs-link-color: #0000bd;
+  --bs-link-hover-color: #7a0e83;
+  color-scheme: light;
+}
+
+html { min-height: 100%; }
+body.retro-computer {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--retro-ink);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background-color: #131a37;
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(122, 14, 131, .30), transparent 35%),
+    radial-gradient(circle at 12% 75%, rgba(0, 0, 229, .20), transparent 35%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px, 28px 28px;
+}
+body.retro-computer a { color: #0000bd; text-decoration-thickness: 1px; }
+body.retro-computer a:hover { color: var(--retro-purple); }
+body.retro-computer :focus-visible { outline: 3px solid var(--retro-red); outline-offset: 2px; }
+
+/* Desktop chrome */
+body.retro-computer .navbar {
+  background: #e4e3dc !important;
+  border-bottom: 3px solid #111934;
+  box-shadow: 0 3px 0 var(--retro-red), 0 8px 20px rgba(0,0,0,.25);
+  padding: .45rem 0;
+  z-index: 1035;
+}
+body.retro-computer .navbar .container { gap: .5rem; }
+body.retro-computer .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  flex-shrink: 0;
+  margin-right: 1.2rem;
+  color: #151c38;
+  font: 800 1.13rem/1 "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: -.05em;
+}
+body.retro-computer .navbar-brand:hover { color: #151c38; }
+.retro-logo { height: 2.25rem; width: auto; object-fit: contain; flex: none; }
+.brand-wordmark { white-space: nowrap; }
+body.retro-computer .navbar-nav { align-items: center; gap: .14rem; }
+body.retro-computer .navbar .nav-link {
+  color: #1a2342 !important;
+  font: 700 .72rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  padding: .65rem .62rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+}
+body.retro-computer .navbar .nav-link:hover,
+body.retro-computer .navbar .nav-link:focus-visible {
+  background: #fff;
+  border-color: #9a9fb1;
+  box-shadow: inset 1px 1px #fff, 2px 2px #6a7187;
+}
+body.retro-computer .navbar .dropdown-menu { border-radius: 0; background: var(--retro-paper); border: 2px solid var(--retro-ink); box-shadow: 4px 4px 0 #5c6176; }
+body.retro-computer .navbar .dropdown-item { color: var(--retro-ink); cursor: pointer; }
+body.retro-computer .navbar .dropdown-item:hover { background: #dedbff; }
+body.retro-computer .navbar-toggler { border: 2px outset #fff; border-radius: 0; background: #303b62; }
+
+body.retro-computer main { flex: 1 0 auto; width: 100%; padding: clamp(1rem, 1.5vw, 2rem); margin-bottom: 0; padding-top:5%; }
+.desktop-shell {
+  margin: 0 auto;
+  background: var(--retro-paper);
+  border: 2px solid #d9d9df;
+  outline: 2px solid #121b3a;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, .28), 0 22px 60px rgba(0,0,0,.22);
+}
+.desktop-titlebar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  background: linear-gradient(90deg, #111a76 0%, #0000e5 42%, #7a0e83 78%, #dd1932 100%);
+  padding: .35rem .55rem;
+}
+.desktop-titlebar-controls { display: flex; gap: .3rem; }
+.desktop-titlebar-controls button {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  padding: 0;
+  color: #202641;
+  background: #e8e7e0;
+  border: 1px solid #fff;
+  box-shadow: inset -2px -2px #777d90;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: .9rem;
+  line-height: 1;
+  transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.desktop-titlebar-controls button:hover { background: #fff; transform: translateY(-2px); box-shadow: inset -2px -2px #777d90, 0 3px 0 #17214e; }
+.desktop-titlebar-controls button:active { background: #cccbd0; transform: translate(1px, 1px) scale(.9); box-shadow: inset 2px 2px #777d90; }
+.desktop-titlebar-controls button:last-child:hover { color: #fff; background: #bb1735; }
+.desktop-content { padding-top: 1rem; padding-bottom: 2.6rem; }
+
+/* Page headings and general content */
+body.retro-computer .jumbotron {
+  background: #dfe2ee !important;
+  color: var(--retro-ink);
+  border-bottom: 2px solid #9aa2b7;
+  padding: 2.1rem 0 1.8rem;
+  margin-bottom: 2.3rem;
+}
+body.retro-computer .jumbotron h1 {
+  margin: 0;
+  color: #161e3f;
+  font: 800 clamp(2rem, 5vw, 3.6rem)/1.05 "Trebuchet MS", Verdana, sans-serif;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+body.retro-computer .jumbotron h1::before { content: "> "; color: var(--retro-red); }
+body.retro-computer h2,
+body.retro-computer h3 { color: #202846; }
+body.retro-computer h2 { font-weight: 800; letter-spacing: -.03em; }
+body.retro-computer h3 { font-weight: 700; letter-spacing: -.02em; }
+body.retro-computer .text-muted { color: var(--retro-muted) !important; }
+body.retro-computer hr { border-color: #9ca2b2; opacity: 1; }
+body.retro-computer blockquote { border-left: 4px solid var(--retro-purple); background: #e8e5ed; padding: .8rem 1rem; }
+
+/* Challenge board */
+body.retro-computer .category-header {
+  border-bottom: 3px solid #303958;
+  padding-bottom: .45rem;
+  margin-bottom: 1rem !important;
+}
+body.retro-computer .category-header h3 {
+  margin: 0;
+  color: #1c2547;
+  font: 800 1.3rem/1.2 ui-monospace, Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: -.04em;
+}
+body.retro-computer .category-header h3::before { content: "▸ "; color: var(--retro-red); }
+body.retro-computer .challenge-button {
+  min-height: 126px;
+  color: #1b2442 !important;
+  background: #e3e5ed !important;
+  border: 2px solid #f8f9ff !important;
+  border-right-color: #81899f !important;
+  border-bottom-color: #81899f !important;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #505a75;
+  transition: transform .12s, box-shadow .12s, background .12s;
+  text-align: left;
+}
+body.retro-computer .challenge-button:hover,
+body.retro-computer .challenge-button:focus-visible {
+  transform: translate(-2px, -2px);
+  background: #f5f4ff !important;
+  box-shadow: 5px 5px 0 #303a6a;
+}
+body.retro-computer .challenge-button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #303a6a; }
+body.retro-computer .challenge-button.challenge-solved {
+  background: #dcd4f2 !important;
+  border-left: 5px solid var(--retro-purple) !important;
+}
+body.retro-computer .challenge-inner { display: flex; flex-direction: column; justify-content: space-between; min-height: 82px; margin: .25rem !important; }
+body.retro-computer .challenge-inner p { margin: 0 0 .8rem; font-weight: 800; font-size: 1.08rem; line-height: 1.25; overflow-wrap: anywhere; }
+body.retro-computer .challenge-inner span { align-self: flex-start; color: #fff; background: #263465; padding: .2rem .55rem; font: 700 .77rem ui-monospace, Consolas, monospace; }
+body.retro-computer .challenge-inner span::after { content: " PTS"; }
+
+/* Inputs and controls */
+body.retro-computer .btn,
+body.retro-computer .form-control,
+body.retro-computer .form-select,
+body.retro-computer .input-group-text { border-radius: 0; }
+body.retro-computer .btn { font-weight: 700; letter-spacing: .025em; }
+body.retro-computer .btn-primary,
+body.retro-computer .btn-info {
+  color: #fff;
+  background: #242dbb;
+  border: 2px solid #747cff;
+  border-right-color: #0f1559;
+  border-bottom-color: #0f1559;
+  box-shadow: 2px 2px 0 #596074;
+}
+body.retro-computer .btn-primary:hover,
+body.retro-computer .btn-info:hover { color: #fff; background: var(--retro-purple); border-color: #b675bd #480d51 #480d51 #b675bd; }
+body.retro-computer .btn-secondary,
+body.retro-computer .btn-outline-secondary { color: var(--retro-ink); background: #e1e1df; border: 2px outset #fff; }
+body.retro-computer .btn-danger { background: #b8172d; border: 2px outset #f67c8a; }
+body.retro-computer .form-control,
+body.retro-computer .form-select {
+  color: #1c2440;
+  background-color: #fff;
+  border: 2px inset #a4a9b6;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,.12);
+}
+body.retro-computer .form-control:focus,
+body.retro-computer .form-select:focus { border-color: #4249bd; box-shadow: 0 0 0 3px rgba(0,0,229,.18); }
+body.retro-computer .form-label { font: 700 .78rem ui-monospace, Consolas, monospace; text-transform: uppercase; }
+body.retro-computer .badge { border-radius: 0 !important; font-family: ui-monospace, Consolas, monospace; }
+body.retro-computer .bg-info { background: var(--retro-purple) !important; color: #fff !important; }
+body.retro-computer .bg-secondary { background: #45506d !important; }
+body.retro-computer .alert { border-radius: 0; border: 2px solid currentColor; }
+
+/* Modal challenge windows, tabs, tables, profiles and scores */
+body.retro-computer .modal-content,
+body.retro-computer .card,
+body.retro-computer .toast {
+  color: var(--retro-ink);
+  background: var(--retro-paper);
+  border: 2px solid #fff;
+  border-right-color: #788092;
+  border-bottom-color: #788092;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #31374e;
+}
+body.retro-computer .modal-header,
+body.retro-computer .card-header,
+body.retro-computer .toast-header { color: #fff; background: #222d75; border-radius: 0; }
+body.retro-computer .modal-backdrop { background: #0d1534; }
+body.retro-computer .nav-tabs { border-bottom: 2px solid #77819b; }
+body.retro-computer .nav-tabs .nav-link { color: #283553; background: #d9dce7; border: 1px solid #77819b; border-radius: 0; margin-right: 3px; font-weight: 700; }
+body.retro-computer .nav-tabs .nav-link.active { color: #fff; background: #232a8e; border-color: #232a8e; }
+body.retro-computer .nav-pills .nav-link { border-radius: 0; color: #293353; font-weight: 700; }
+body.retro-computer .nav-pills .nav-link.active { background: #232a8e; color: #fff; }
+body.retro-computer .table { --bs-table-bg: transparent; --bs-table-striped-bg: #e3e5ed; --bs-table-color: #1c2440; border: 2px solid #9198aa; }
+body.retro-computer .table thead { background: #273363; color: #fff; font: 700 .78rem ui-monospace, Consolas, monospace; text-transform: uppercase; }
+body.retro-computer .table thead th { color: #fff; padding: .85rem .7rem; }
+body.retro-computer .table td,
+body.retro-computer .table tbody th { border-color: #adb3c0; padding: .75rem .7rem; }
+body.retro-computer .table a { font-weight: 700; }
+body.retro-computer details { background: #e6e5ed; border: 1px solid #9a9fb1; padding: .5rem .75rem; margin: .4rem 0; }
+body.retro-computer details summary { cursor: pointer; font-weight: 700; }
+body.retro-computer code,
+body.retro-computer pre { color: #dbe5ff; background: #202945; border-radius: 0; }
+body.retro-computer code { padding: .12rem .3rem; }
+body.retro-computer pre { padding: 1rem; overflow-x: auto; }
+body.retro-computer .pagination .page-link { color: #1b2765; background: #ececf2; border-color: #969db1; border-radius: 0 !important; }
+body.retro-computer .pagination .active .page-link { color: #fff; background: #232a8e; }
+
+body.retro-computer .footer { position: static; flex-shrink: 0; z-index: auto; line-height: normal; background: #dcdedb; border-top: 3px solid #111934; color: #2c3553; height: auto; margin-top: 0; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 12px; font: 700 .68rem ui-monospace, Consolas, monospace; letter-spacing: .04em; }
+body.retro-computer .footer-credit { color: #47516c; }
+
+/* CTFd's built-in toggle sets data-bs-theme on the html element. */
+[data-bs-theme="dark"] {
+  --retro-ink: #e8ecfb;
+  --retro-muted: #b1bed9;
+  --retro-paper: #202a42;
+  --retro-panel: #303b57;
+  --retro-line: #717e9e;
+  --retro-blue: #8995ff;
+  --retro-red: #ff6678;
+  --retro-purple: #d68ce0;
+  --bs-body-color: #e8ecfb;
+  --bs-body-bg: #202a42;
+  --bs-primary: #8995ff;
+  --bs-primary-rgb: 137, 149, 255;
+  --bs-secondary-color: #b1bed9;
+  --bs-border-color: #717e9e;
+  --bs-link-color: #b4bdff;
+  --bs-link-hover-color: #f0a8f5;
+  color-scheme: dark;
+}
+[data-bs-theme="dark"] body.retro-computer { color: var(--retro-ink); }
+[data-bs-theme="dark"] body.retro-computer a { color: #bbc3ff; }
+[data-bs-theme="dark"] body.retro-computer a:hover { color: #efa8f5; }
+[data-bs-theme="dark"] body.retro-computer .navbar {
+  background: #202943 !important;
+  border-bottom-color: #65729c;
+  box-shadow: 0 3px 0 #b62248, 0 8px 20px rgba(0,0,0,.4);
+}
+[data-bs-theme="dark"] body.retro-computer .navbar-brand,
+[data-bs-theme="dark"] body.retro-computer .navbar-brand:hover { color: #f1f2ff; }
+[data-bs-theme="dark"] body.retro-computer .navbar .nav-link { color: #e6eaff !important; }
+[data-bs-theme="dark"] body.retro-computer .navbar .nav-link:hover,
+[data-bs-theme="dark"] body.retro-computer .navbar .nav-link:focus-visible { background: #384568; border-color: #8591b2; box-shadow: inset 1px 1px #647296, 2px 2px #111a30; }
+[data-bs-theme="dark"] body.retro-computer .navbar .dropdown-menu { background: #2b3652; border-color: #8a97b5; box-shadow: 4px 4px 0 #101729; }
+[data-bs-theme="dark"] body.retro-computer .navbar .dropdown-item { color: #e8ecfb; }
+[data-bs-theme="dark"] body.retro-computer .navbar .dropdown-item:hover { color: #fff; background: #42527c; }
+[data-bs-theme="dark"] body.retro-computer .navbar-collapse { border-top-color: #667596; }
+[data-bs-theme="dark"] .desktop-shell { background: #202a42; border-color: #737fa1; outline-color: #080e1f; box-shadow: 8px 8px 0 rgba(0,0,0,.45), 0 22px 60px rgba(0,0,0,.35); }
+[data-bs-theme="dark"] .desktop-titlebar-controls button { color: #e8ecfb; background: #313b59; border-color: #8a96b5; box-shadow: inset -2px -2px #0f172a; }
+[data-bs-theme="dark"] .desktop-titlebar-controls button:hover { background: #4a587b; box-shadow: inset -2px -2px #0f172a, 0 3px 0 #10172d; }
+[data-bs-theme="dark"] .desktop-titlebar-controls button:active { background: #232c42; box-shadow: inset 2px 2px #0f172a; }
+[data-bs-theme="dark"] .desktop-titlebar-controls button:last-child:hover { color: #fff; background: #bb1735; }
+[data-bs-theme="dark"] body.retro-computer .jumbotron { color: #f0f2ff; background: #303d63 !important; border-bottom-color: #69799c; }
+[data-bs-theme="dark"] body.retro-computer .jumbotron h1,
+[data-bs-theme="dark"] body.retro-computer h2,
+[data-bs-theme="dark"] body.retro-computer h3 { color: #f0f2ff; }
+[data-bs-theme="dark"] body.retro-computer .jumbotron h1::before { color: #ff7484; }
+[data-bs-theme="dark"] body.retro-computer .category-header h3::before { color: #ff7484; }
+[data-bs-theme="dark"] body.retro-computer .text-muted { color: #b9c3dc !important; }
+[data-bs-theme="dark"] body.retro-computer hr { border-color: #7583a2; }
+[data-bs-theme="dark"] body.retro-computer blockquote { background: #2d3854; }
+[data-bs-theme="dark"] body.retro-computer .category-header { border-color: #a0abd3; }
+[data-bs-theme="dark"] body.retro-computer .category-header h3 { color: #eef0ff; }
+[data-bs-theme="dark"] body.retro-computer .challenge-button {
+  color: #f1f3ff !important;
+  background: #313e5e !important;
+  border-color: #6f7ea2 #111b31 #111b31 #6f7ea2 !important;
+  box-shadow: 3px 3px 0 #111729;
+}
+[data-bs-theme="dark"] body.retro-computer .challenge-button:hover,
+[data-bs-theme="dark"] body.retro-computer .challenge-button:focus-visible { background: #3c4b72 !important; box-shadow: 5px 5px 0 #111729; }
+[data-bs-theme="dark"] body.retro-computer .challenge-button.challenge-solved { background: #4a315f !important; border-left-color: #e092e8 !important; }
+[data-bs-theme="dark"] body.retro-computer .challenge-inner span { color: #f3f4ff; background: #171e5e; }
+[data-bs-theme="dark"] body.retro-computer .btn-secondary,
+[data-bs-theme="dark"] body.retro-computer .btn-outline-secondary { color: #f2f4ff; background: #3d4a69; border-color: #8996b5 #131b30 #131b30 #8996b5; }
+[data-bs-theme="dark"] body.retro-computer .form-control,
+[data-bs-theme="dark"] body.retro-computer .form-select { color: #f2f4ff; background-color: #172039; border-color: #7785a8; }
+[data-bs-theme="dark"] body.retro-computer .form-control::placeholder { color: #9ba8c7; }
+[data-bs-theme="dark"] body.retro-computer .modal-content,
+[data-bs-theme="dark"] body.retro-computer .card,
+[data-bs-theme="dark"] body.retro-computer .toast { color: #e8ecfb; background: #26314b; border-color: #7f8cab #11192a #11192a #7f8cab; box-shadow: 5px 5px 0 #0c1324; }
+[data-bs-theme="dark"] body.retro-computer .nav-tabs { border-bottom-color: #8995b7; }
+[data-bs-theme="dark"] body.retro-computer .nav-tabs .nav-link { color: #e9edff; background: #374464; border-color: #8693b3; }
+[data-bs-theme="dark"] body.retro-computer .nav-tabs .nav-link.active { color: #fff; background: #454eaa; border-color: #8995e7; }
+[data-bs-theme="dark"] body.retro-computer .nav-pills .nav-link { color: #e5e9ff; }
+[data-bs-theme="dark"] body.retro-computer .nav-pills .nav-link.active { color: #fff; background: #454eaa; }
+[data-bs-theme="dark"] body.retro-computer .table { --bs-table-bg: transparent; --bs-table-striped-bg: #2d3a57; --bs-table-color: #e8ecfb; border-color: #7180a2; }
+[data-bs-theme="dark"] body.retro-computer .table thead { background: #303b83; }
+[data-bs-theme="dark"] body.retro-computer .table td,
+[data-bs-theme="dark"] body.retro-computer .table tbody th { border-color: #596886; }
+[data-bs-theme="dark"] body.retro-computer details { color: #e8ecfb; background: #303b57; border-color: #7d8ba7; }
+[data-bs-theme="dark"] body.retro-computer .pagination .page-link { color: #d1d7ff; background: #303b57; border-color: #7886a5; }
+[data-bs-theme="dark"] body.retro-computer .pagination .active .page-link { color: #fff; background: #454eaa; }
+[data-bs-theme="dark"] body.retro-computer .footer { color: #d5dcf2; background: #1b2440; border-top-color: #7180a2; }
+[data-bs-theme="dark"] body.retro-computer .footer-credit { color: #bdc7e0; }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.retro-computer .navbar-collapse { min-width: 0; flex-wrap: wrap; }
+  body.retro-computer .navbar-nav { flex-wrap: wrap; }
+}
+
+@media (max-width: 767.98px) {
+  body.retro-computer .navbar .container { gap: .25rem; }
+  body.retro-computer .navbar-collapse { max-height: 70dvh; overflow-y: auto; border-top: 1px solid #a6acba; margin-top: .5rem; padding: .5rem 0; }
+  body.retro-computer .navbar-nav { align-items: stretch; }
+  body.retro-computer .navbar .nav-link { white-space: normal; }
+  .desktop-titlebar { font-size: .64rem; }
+  body.retro-computer .jumbotron { padding: 1.45rem 0; }
+  .footer-inner { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-titlebar-controls button { transition: none; }
+  body.retro-computer .challenge-button { transition: none; }
+}
+
+/* Christmas decorations sit over the existing retro theme. */
+body.retro-computer .navbar { margin-bottom: 20px; }
+body.retro-computer .christmas-lights {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+body.retro-computer .desktop-content { position: relative; }
+body.retro-computer .christmas-garland {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+body.retro-computer .christmas-corner-icon {
+  position: absolute;
+  z-index: 2;
+  top: 1.75rem;
+  width: clamp(3rem, 5vw, 4.5rem);
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+body.retro-computer .christmas-corner-left { left: .8rem; transform: rotate(-18deg); }
+body.retro-computer .christmas-corner-right { right: .8rem; transform: rotate(12deg); }
+
+body.retro-computer .category-header { position: relative; }
+body.retro-computer .category-header::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: .1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: url("../img/holly.svg") center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+body.retro-computer .christmas-category-icon-1::after { right: 8%; background-image: url("../img/snowman.svg"); }
+body.retro-computer .christmas-category-icon-2::after { right: 16%; background-image: url("../img/candy-canes.svg"); }
+body.retro-computer .christmas-category-icon-3::after { right: 24%; background-image: url("../img/snowflake.svg"); }
+body.retro-computer .christmas-category-icon-4::after { right: 0; background-image: url("../img/christmas-tree.svg"); }
+body.retro-computer .christmas-category-icon-5::after { right: 8%; background-image: url("../img/gift.svg"); }
+body.retro-computer .christmas-category-icon-6::after { right: 16%; background-image: url("../img/bell.svg"); }
+body.retro-computer .christmas-category-icon-7::after { right: 24%; background-image: url("../img/stocking.svg"); }
+
+body.retro-computer .challenge-mini-window { position: relative; }
+body.retro-computer .christmas-snowcap {
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+body.retro-computer .card,
+body.retro-computer #challenge-window .modal-body { position: relative; }
+body.retro-computer .card::before,
+body.retro-computer #challenge-window .modal-body::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  right: 0;
+  left: 0;
+  height: 18px;
+  background: url("../img/pixel-snowcap.svg") center top / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+body.retro-computer .footer { position: relative; }
+body.retro-computer .footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(45deg, #ba2941 0 8px, #f8f2e7 8px 16px, #2e805c 16px 24px, #f8f2e7 24px 32px);
+  pointer-events: none;
+}
+
+@media (max-width: 599.98px) {
+  body.retro-computer .christmas-corner-icon { width: 2rem; top: 1.5rem; }
+}
+

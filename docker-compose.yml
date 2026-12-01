@@ -1,7 +1,6 @@
 services:
   ctfd:
     build: .
-    image: ctfd-ctfd
     user: root
     restart: always
     ports:
@@ -72,7 +71,7 @@ services:
         internal:
 
   tiny-containers-worker:
-    image: ctfd-ctfd
+    build: .
     entrypoint: ["python", "-m", "CTFd.plugins.tiny_containers.worker"]
     restart: unless-stopped
     environment:

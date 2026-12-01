@@ -99,5 +99,6 @@ CTFd/themes/*
 !CTFd/themes/core/
 !CTFd/themes/core-deprecated/
 !CTFd/themes/retro-computer/
+!CTFd/themes/retro-computer-christmas/
 
 dev-temp/

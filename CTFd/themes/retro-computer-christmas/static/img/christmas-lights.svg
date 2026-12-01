@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="38" viewBox="0 0 1280 38" shape-rendering="crispEdges">
+  <style>
+    .red { filter: drop-shadow(0 0 4px #f34d6b); animation: glow-red 2.1s ease-in-out infinite; }
+    .gold { filter: drop-shadow(0 0 5px #ffe188); animation: glow-gold 1.8s ease-in-out infinite; }
+    .green { filter: drop-shadow(0 0 4px #72e6a1); animation: glow-green 2.4s ease-in-out infinite; }
+    .blue { filter: drop-shadow(0 0 4px #91b4ff); animation: glow-blue 2s ease-in-out infinite; }
+    @keyframes glow-red { 50% { opacity: .5; filter: drop-shadow(0 0 1px #f34d6b); } }
+    @keyframes glow-gold { 50% { opacity: .55; filter: drop-shadow(0 0 1px #ffe188); } }
+    @keyframes glow-green { 50% { opacity: .45; filter: drop-shadow(0 0 1px #72e6a1); } }
+    @keyframes glow-blue { 50% { opacity: .55; filter: drop-shadow(0 0 1px #91b4ff); } }
+    @media (prefers-reduced-motion: reduce) { .red, .gold, .green, .blue { animation: none; } }
+  </style>
+  <defs>
+    <g id="strand">
+      <path d="M0 4h12v2h12v2h12v2h12v2h12v2h40v-2h12v-2h12v-2h12v-2h12V4h12" fill="none" stroke="#182536" stroke-width="3"/>
+      <g class="red" transform="translate(20 9)">
+        <rect x="0" y="0" width="10" height="5" fill="#273245"/><rect x="1" y="5" width="8" height="11" fill="#d42b48"/><rect x="3" y="7" width="2" height="5" fill="#ffd2d4"/><rect x="2" y="16" width="6" height="2" fill="#9d1b32"/>
+      </g>
+      <g class="gold" transform="translate(60 15)">
+        <rect x="0" y="0" width="10" height="5" fill="#273245"/><rect x="1" y="5" width="8" height="11" fill="#f2bf4f"/><rect x="3" y="7" width="2" height="5" fill="#fff7c0"/><rect x="2" y="16" width="6" height="2" fill="#b77822"/>
+      </g>
+      <g class="green" transform="translate(100 15)">
+        <rect x="0" y="0" width="10" height="5" fill="#273245"/><rect x="1" y="5" width="8" height="11" fill="#34aa76"/><rect x="3" y="7" width="2" height="5" fill="#d4ffe5"/><rect x="2" y="16" width="6" height="2" fill="#18734f"/>
+      </g>
+      <g class="blue" transform="translate(140 9)">
+        <rect x="0" y="0" width="10" height="5" fill="#273245"/><rect x="1" y="5" width="8" height="11" fill="#6986f0"/><rect x="3" y="7" width="2" height="5" fill="#e2e8ff"/><rect x="2" y="16" width="6" height="2" fill="#344eab"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#strand" x="0"/><use href="#strand" x="160"/><use href="#strand" x="320"/><use href="#strand" x="480"/>
+  <use href="#strand" x="640"/><use href="#strand" x="800"/><use href="#strand" x="960"/><use href="#strand" x="1120"/>
+</svg>
