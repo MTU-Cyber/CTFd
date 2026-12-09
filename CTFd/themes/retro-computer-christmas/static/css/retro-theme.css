@@ -85,7 +85,7 @@ body.retro-computer .navbar .dropdown-item { color: var(--retro-ink); cursor: po
 body.retro-computer .navbar .dropdown-item:hover { background: #dedbff; }
 body.retro-computer .navbar-toggler { border: 2px outset #fff; border-radius: 0; background: #303b62; }
 
-body.retro-computer main { flex: 1 0 auto; width: 100%; padding: clamp(1rem, 1.5vw, 2rem); margin-bottom: 0; padding-top:5%; }
+body.retro-computer main { flex: 1 0 auto; width: 100%; padding: clamp(1rem, 1.5vw, 2rem); margin-bottom: 0; padding-top:2%; }
 .desktop-shell {
   margin: 0 auto;
   background: var(--retro-paper);
@@ -376,7 +376,7 @@ body.retro-computer .christmas-lights {
   top: 100%;
   left: 0;
   width: 100%;
-  height: 30px;
+  height: 100%;
   object-fit: cover;
   object-position: center;
   image-rendering: pixelated;
